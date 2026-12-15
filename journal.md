@@ -10,4 +10,9 @@ maven cache is not found - Pas de cache précédent, installation des dépendanc
 Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f - cache retrouvé et restauré depuis le premier job
 
 Seule la branche 25 de la matrice va compiler car l'ordre est 21 puis 25 donc on saute l'étape de 21 ce qui retourne une erreur et on retente dans la deuxième valeur (25) du 'vecteur'
+Commentaire présent dans le pom : 
+        21, not 25: TP 07 builds this project on a JDK 21/25 matrix, and a floor at 25 would fail
+        the 21 branch for nothing. The production image still runs on a 25 JRE.
+
+Message d'erreur : [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
 
