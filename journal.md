@@ -18,4 +18,11 @@ Message d'erreur : [ERROR] Failed to execute goal org.apache.maven.plugins:maven
 
 Pour moi, le job sera rouge car le path n'existe pas mais il sera peut être vert car on a enlevé le retour de l'erreur si le fichier is not found. Donc probablement rouge mais possiblement vert pour cette raison.
 
-Selon les next, on implémente seulement la variable en question.
+Selon les next, on implémente seulement la variable en question. 
+
+Non utilisées : 
+
+- malformed() 
+- nextPatch()
+
+Sinon je pense que le build passe 
