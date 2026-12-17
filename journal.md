@@ -16,3 +16,4 @@ Commentaire présent dans le pom :
 
 Message d'erreur : [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
 
+Pour moi, le job sera rouge car le path n'existe pas mais il sera peut être vert car on a enlevé le retour de l'erreur si le fichier is not found. Donc probablement rouge mais possiblement vert pour cette raison.
