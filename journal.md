@@ -26,3 +26,5 @@ Non utilisées :
 - nextPatch()
 
 Sinon je pense que le build passe 
+
+Le build ne passe pas car le seuil minimal est de 78% pas 80.

@@ -63,4 +63,10 @@ class VersionTest {
     void major_outweighs_minor_and_patch() {
       assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
     }
+
+    @Test
+    @DisplayName("next patch is greater than previous minor")
+    void next_patch_is_greater_than_previous_minor() {
+      assertTrue(Version.parse("1.4.2").nextPatch().compareTo(Version.parse("1.5.0")) < 0);
+    }
 }
