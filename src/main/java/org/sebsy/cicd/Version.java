@@ -21,14 +21,18 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     Objects.requireNonNull(raw, "raw");
     String[] parts = raw.strip().split("\\.");
     if (parts.length != 3) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw);
+      throw malformed(raw, null);
     }
     try {
       return new Version(
           Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
     } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
+      throw malformed(raw, e);
     }
+  }
+
+  private static IllegalArgumentException malformed(String raw, Throwable cause) {
+    return new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, cause);
   }
 
   /** A fix: only the patch moves. */
@@ -41,7 +45,9 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return new Version(major, minor + 1, 0);
   }
 
-  // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
+  public Version nextMajor() {
+    return new Version(major + 1, 0, 0);
+  }
 
   @Override
   public int compareTo(Version other) {
