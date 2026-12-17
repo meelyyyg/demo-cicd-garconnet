@@ -1,3 +1,4 @@
+![CI](https://github.com/meelyyyg/demo-cicd-garconnet/actions/workflows/ci.yml/badge.svg)
 # demo-cicd — projet de départ du module CI/CD
 
 Service Java minimal : il sert à faire tourner une chaîne d'intégration, pas à impressionner. Vous

@@ -28,4 +28,5 @@ jobs:
         if: matrix.java == '25' 
         with:
           name: demo-cicd-jar
-          path: non/existant/*.jar
+          path: target/demo-cicd-*.jar
+          if-no-files-found: error
